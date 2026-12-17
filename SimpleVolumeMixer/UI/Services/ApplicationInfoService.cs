@@ -10,6 +10,6 @@ public class ApplicationInfoService : IApplicationInfoService
     {
         var assemblyLocation = Assembly.GetExecutingAssembly().Location;
         var version = FileVersionInfo.GetVersionInfo(assemblyLocation).ProductVersion;
-        return version;
+        return version ?? string.Empty;
     }
 }

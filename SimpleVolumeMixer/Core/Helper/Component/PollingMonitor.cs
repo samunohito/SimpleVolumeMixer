@@ -118,7 +118,7 @@ public class PollingMonitor<T> : NotifyPropertyChangedBase, IDisposable, IPollin
         }
     }
 
-    private void TimerOnElapsed(object sender, ElapsedEventArgs e)
+    private void TimerOnElapsed(object? sender, ElapsedEventArgs e)
     {
         Refresh();
     }

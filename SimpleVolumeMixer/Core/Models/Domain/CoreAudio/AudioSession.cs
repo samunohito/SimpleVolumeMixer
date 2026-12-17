@@ -247,7 +247,9 @@ public class AudioSession : DisposableComponent
         if (fileInfo.Extension == ".exe")
         {
             using var ms = new MemoryStream();
-            using var bmp = Icon.ExtractAssociatedIcon(fileInfo.FullName).ToBitmap();
+            using var icon = Icon.ExtractAssociatedIcon(fileInfo.FullName);
+            if (icon is null) return null;
+            using var bmp = icon.ToBitmap();
             bmp.Save(ms, ImageFormat.Png);
             return BytesToImageSource(ms.GetBuffer());
         }

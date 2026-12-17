@@ -59,9 +59,8 @@ public class ThemeSelectorService : IThemeSelectorService
 
     public AppTheme GetCurrentTheme()
     {
-        if (Application.Current.Properties.Contains("Theme"))
+        if (Application.Current.Properties["Theme"] is string themeName)
         {
-            var themeName = Application.Current.Properties["Theme"].ToString();
             Enum.TryParse(themeName, out AppTheme theme);
             return theme;
         }

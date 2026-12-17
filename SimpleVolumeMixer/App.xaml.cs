@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Microsoft.Toolkit.Uwp.Notifications;
 using NLog.Extensions.Logging;
 using Prism.Ioc;
 using Prism.Unity;
@@ -98,7 +94,7 @@ public partial class App : PrismApplication
         var configuration = BuildConfiguration();
         var appConfig = configuration
             .GetSection(nameof(AppConfig))
-            .Get<AppConfig>();
+            .Get<AppConfig>() ?? throw new InvalidOperationException("Missing AppConfig section.");
 
         // Register configurations to IoC
         containerRegistry.RegisterInstance(configuration);
@@ -113,10 +109,8 @@ public partial class App : PrismApplication
 
     private IConfiguration BuildConfiguration()
     {
-        var assembly = Assembly.GetEntryAssembly() ?? throw new InvalidOperationException();
-        var appLocation = Path.GetDirectoryName(assembly.Location);
         return new ConfigurationBuilder()
-            .SetBasePath(appLocation)
+            .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile(SimpleVolumeMixer.Properties.Resources.AppConfigFileName)
             .Build();
     }

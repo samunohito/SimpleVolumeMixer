@@ -16,7 +16,7 @@ env:
 jobs:
   build-artifact:
     if: github.event.pull_request.merged == true
-    runs-on: windows-2019
+    runs-on: windows-latest
     outputs:
       artifactName: ${{ steps.vars.outputs.artifactName }}
       artifactVersion: ${{ steps.vars.outputs.applicationVersion }}
@@ -25,15 +25,13 @@ jobs:
     steps:
 
       - name: setup dotnet
-        uses: actions/setup-dotnet@v1
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            3.1.x
-            5.x
-            6.x
-
+            10.0.x
+            11.0.x
       - name: checkout this solution
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -50,7 +48,7 @@ jobs:
           applicationVersion: ${{ steps.nbgv.outputs.NuGetPackageVersion }}
         run: |
           echo "::set-output name=applicationVersion::${{ env.applicationVersion }}"
-          echo "::set-output name=artifactName::${{ env.applicationName }}-${{ env.applicationVersion }}-net48"
+          echo "::set-output name=artifactName::${{ env.applicationName }}-${{ env.applicationVersion }}-windows"
 
       - name: build and test
         id: build-and-test
@@ -118,7 +116,7 @@ jobs:
           echo "${{ env.artifactVersion }}"
           echo "${{ env.prereleaseVersionNoLeadingHyphen }}"
 
-      - uses: actions/download-artifact@v2
+      - uses: actions/download-artifact@v4
         with:
           name: ${{ env.artifactName }}
           path: ./${{ env.artifactName }}

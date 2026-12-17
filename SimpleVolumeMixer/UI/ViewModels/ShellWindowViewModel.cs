@@ -98,7 +98,7 @@ public class ShellWindowViewModel : BindableBase
         }
     }
 
-    private void OnNavigated(object sender, RegionNavigationEventArgs e)
+    private void OnNavigated(object? sender, RegionNavigationEventArgs e)
     {
         var item = Enumerable
             .OfType<HamburgerMenuItem>(MenuItems)

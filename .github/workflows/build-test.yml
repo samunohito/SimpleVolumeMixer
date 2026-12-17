@@ -10,22 +10,20 @@ env:
 
 jobs:
   build-artifact:
-    runs-on: windows-2019
+    runs-on: windows-latest
     
     steps:
 
-      - name: setup dotnet
-        uses: actions/setup-dotnet@v1
-        with:
-          dotnet-version: |
-            3.1.x
-            5.x
-            6.x
-
       - name: checkout this solution
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: build and test
         id: build-and-test
